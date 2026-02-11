@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ranoo!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffe6f7, #e6f7ff);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+        }
+        .container {
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 24px;
+            animation: float 6s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #ff1493;
+            margin-bottom: 20px;
+            animation: bounce 1s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .message {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 20px 0;
+            opacity: 0;
+            animation: slideIn 3s ease-in-out 2s forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .gift-form {
+            margin-top: 30px;
+            display: none;
+        }
+        .gift-form.show {
+            display: block;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+        button {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        button:hover {
+            background: #ff69b4;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="container">
+        <h1>Hi, Happy Birthday Ranoo!</h1>
+        <div class="message" id="message">
+            Rania, mujhe tu itni pasand thi, ke agar Jannah mein 70 hurain hoti aur doosri taraf tu hoti, to mein tujhe hi choose karta. Baqi khush raho hamesha! Phir se Happy Happy Birthday!
+        </div>
+        <div class="gift-form" id="giftForm">
+            <p>Apna gift likho jo chahiye apko:</p>
+            <input type="text" id="giftInput" placeholder="Yahan likho...">
+            <button onclick="submitGift()">Submit</button>
+        </div>
+    </div>
+
+    <script>
+        // Hearts animation
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // Text-to-speech
+        setTimeout(() => {
+            const message = document.getElementById('message').innerText;
+            const utterance = new SpeechSynthesisUtterance(message);
+            utterance.lang = 'hi-IN'; // Hindi accent
+            utterance.rate = 0.8; // Slow and clear
+            utterance.volume = 1;
+            window.speechSynthesis.speak(utterance);
+
+            // After speech, show gift form
+            utterance.onend = () => {
+                document.getElementById('giftForm').classList.add('show');
+            };
+        }, 3000); // Delay to let animation play
+
+        // Gift submission
+        function submitGift() {
+            const gift = document.getElementById('giftInput').value.trim();
+            if (gift) {
+                alert('Thank you! Your gift idea: ' + gift + '. Ab aap exit kar sakti hain. 😊');
+                // Here you can send the gift to your email or something, but for now, just alert.
+                // To make it real, use a backend like Google Forms or email API.
+            } else {
+                alert('Please likho pehle!');
+            }
+        }
+
+        // Prevent exit until gift is submitted (basic modal)
+        window.onbeforeunload = function() {
+            if (!document.getElementById('giftInput').value.trim()) {
+                return 'Please submit your gift first!';
+            }
+        };
+    </script>
+</body>
+</html>
